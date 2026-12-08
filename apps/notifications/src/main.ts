@@ -19,6 +19,10 @@ async function bootstrap() {
           queue: 'notifications_queue',
           queueOptions: {
             durable: true,
+            arguments: {
+              'x-dead-letter-exchange': 'notifications.dlx',
+              'x-dead-letter-routing-key': 'notifications.failed',
+            },
           },
           noAck: false,
           prefetchCount: 1,
